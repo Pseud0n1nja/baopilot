@@ -225,9 +225,10 @@ def check_encoding(c: dict, events: list[Event], rep: Report) -> None:
     n_bad = sum(1 for v in rep.violations if "high time" in v["msg"] or "period" in v["msg"]
                 or "low time" in v["msg"])
     n_bits = sum(d["bits"] for d in decoded_frames)
+    n_lowwarn = sum(1 for w in rep.warnings if "low time" in w["msg"])
     rep.check("all pulse timings within contract", n_bad == 0,
-              f"{n_bits - n_bad}/{n_bits} bits in spec" + (f", {len(rep.warnings)} low-time warnings"
-                                                           if rep.warnings else ""))
+              f"{n_bits - n_bad}/{n_bits} bits in spec" + (f", {n_lowwarn} low-time warnings"
+                                                           if n_lowwarn else ""))
 
 
 def check_assertions(c: dict, events: list[Event], rep: Report) -> None:

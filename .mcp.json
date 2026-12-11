@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "baopilot": {
+      "command": "sh",
+      "args": ["-c", "exec .venv/bin/python -m baopilot mcp"]
+    }
+  }
+}
