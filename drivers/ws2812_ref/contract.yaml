@@ -1,0 +1,23 @@
+protocol: ws2812
+description: >
+  WS2812/WS2812B "NeoPixel" single-wire RGB LED protocol. Each bit is a high
+  pulse followed by a low; the high width decides 0 vs 1. 24 bits per LED,
+  GRB order, MSB first. A low longer than 50 us latches the frame (reset).
+reference: "Worldsemi WS2812B datasheet: T0H 0.40 us, T1H 0.80 us, T0L 0.85 us, T1L 0.45 us, each +/-150 ns; reset > 50 us"
+signal: gpio_out
+pin: 2
+encoding:
+  kind: pulse_width
+  bit0_high_ns: [250, 550]
+  bit1_high_ns: [650, 950]
+  bit0_low_ns: [700, 1000]
+  bit1_low_ns: [300, 600]
+  # Real WS2812 parts latch on the high width and tolerate long lows (up to
+  # several us), so the datasheet low windows are reported as warnings.
+  low_severity: warn
+  frame_gap_ns: 2500   # testbench uses a ~3 us refresh gap (SIM build), not the 50 us reset
+frames:
+  bits_per_word: 24
+  expect_words: ["0x00FF00", "0xFF0000", "0x0000FF"]
+  min_frames: 1
+  check_frames: 1

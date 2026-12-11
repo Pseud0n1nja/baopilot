@@ -1,0 +1,18 @@
+// Baochip's reference WS2812 program (bio-sim sw/test-ws2812), unchanged.
+// Used to validate the contract checker against known-good code.
+{
+  "fclk_mhz": 350,
+  "commands": [
+    { "cmd": "poke", "name": "sfr_config", "value": "0x000" },
+    { "cmd": "clock", "core": 0, "style": "int", "freq_hz": 6666667 },   // 150 ns quantum
+    { "cmd": "fifo_event", "fifo": 1, "slot": 0, "level": 1,
+      "less_than": false, "greater_than": true, "equal_to": true },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 2 },
+    { "cmd": "io_config", "snap_outputs": 0 },
+    { "cmd": "start", "cores": [0] },
+    { "cmd": "fifo_write", "bank": 1, "data": [2] },        // data pin = GPIO 2
+    { "cmd": "fifo_write", "bank": 1, "data": [3] },        // 3 LEDs
+    { "cmd": "fifo_write", "bank": 1, "data": ["0x8000FF00", "0x81FF0000", "0x820000FF"] },
+    { "cmd": "run", "cycles": 300000, "stop_on_trap": false }
+  ]
+}
