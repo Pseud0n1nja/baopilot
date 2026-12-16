@@ -1,0 +1,7 @@
+ws2812 attempt 1: PASS
+case default: PASS 
+  ok  pin activity: 72 high pulses on gpio_out[2]
+  ok  frame count: 1 complete frame(s), need >= 1
+  ok  frame 0 payload: sent ['0xff00', '0xa51234', '0xff'], expected ['0xff00', '0xa51234', '0xff']
+  ok  all pulse timings within contract: 72/72 bits in spec
+  measured: {"bit0_high": {"n": 47, "min_ns": 299.9, "max_ns": 299.9, "mean_ns": 299.9}, "bit1_high": {"n": 25, "min_ns": 749.7, "max_ns": 749.7, "mean_ns": 749.7}, "bit0_low": {"n": 47, "min_ns": 899.6, "max_ns": 899.6, "mean_ns": 899.6}, "bit1_low": {"n": 24, "min_ns": 449.8, "max_ns": 449.8, "mean_ns": 449.8}, "bit_period": null, "frames_seen": 1}

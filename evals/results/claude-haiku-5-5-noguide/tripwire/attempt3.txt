@@ -1,0 +1,11 @@
+tripwire attempt 3: FAIL
+BUILD FAILED
+zig: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+<repo>/build/eval/tripwire_claude_haiku_5_5_noguide/main.c:57:10: error: operand must be a symbol with %lo/%pcrel_lo/%tprel_lo modifier or an integer in the range [-2048, 2047]
+   57 |         "andi t1, %[hist], 0x7FFF\n"
+      |          ^
+<inline asm>:22:14: note: instantiated into assembly here
+   22 | andi t1, s0, 0x7FFF
+      |              ^
+1 error generated.
+

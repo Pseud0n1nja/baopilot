@@ -1,0 +1,7 @@
+ws2812_nosnap attempt 1: PASS
+case default: PASS 
+  ok  pin activity: 72 high pulses on gpio_out[2]
+  ok  frame count: 1 complete frame(s), need >= 1
+  ok  frame 0 payload: sent ['0xff00', '0xa51234', '0xff'], expected ['0xff00', '0xa51234', '0xff']
+  ok  all pulse timings within contract: 72/72 bits in spec
+  measured: {"bit0_high": {"n": 47, "min_ns": 289.9, "max_ns": 297.0, "mean_ns": 296.9}, "bit1_high": {"n": 25, "min_ns": 748.3, "max_ns": 748.3, "mean_ns": 748.3}, "bit0_low": {"n": 47, "min_ns": 901.1, "max_ns": 902.5, "mean_ns": 902.2}, "bit1_low": {"n": 24, "min_ns": 451.2, "max_ns": 452.7, "mean_ns": 451.8}, "bit_period": null, "frames_seen": 1}

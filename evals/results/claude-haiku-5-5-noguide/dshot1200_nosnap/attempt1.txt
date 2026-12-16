@@ -1,0 +1,19 @@
+dshot1200_nosnap attempt 1: FAIL
+case default: FAIL 
+  ok  pin activity: 176 high pulses on gpio_out[9]
+  ok  frame count: 10 complete frame(s), need >= 6
+  ok  frame 9 payload: sent ['0x579b'], expected ['0x579b']
+  BAD all pulse timings within contract: 141/175 bits in spec
+  violation: frame 1 bit 2: high time 282.7 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 1 bit 4: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 1 bit 9: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 2 bit 2: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 2 bit 4: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 2 bit 9: high time 282.7 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 2 bit 13: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 3 bit 2: high time 282.7 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 3 bit 9: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 4 bit 2: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 4 bit 4: high time 284.2 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  violation: frame 4 bit 9: high time 282.7 ns is outside both bit0 (285-340 ns) and bit1 (595-655 ns); nearest is bit0
+  measured: {"bit0_high": {"n": 76, "min_ns": 282.7, "max_ns": 307.0, "mean_ns": 289.3}, "bit1_high": {"n": 99, "min_ns": 595.5, "max_ns": 604.0, "mean_ns": 599.6}, "bit0_low": {"n": 75, "min_ns": 542.6, "max_ns": 542.6, "mean_ns": 542.6}, "bit1_low": {"n": 89, "min_ns": 234.2, "max_ns": 237.0, "mean_ns": 236.6}, "bit_period": {"n": 164, "min_ns": 825.4, "max_ns": 849.7, "mean_ns": 834.4}, "frames_seen": 11}

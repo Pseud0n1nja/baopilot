@@ -87,7 +87,29 @@ never trips, an alarm that does not latch, and an echo sampled too late. All 8 a
 
 ## Eval: AI-written drivers
 
-<!-- EVAL -->
+Six driver tasks, two Claude models, December 16, 2026. Each agent wrote all six programs before any
+was scored, then could use the RTL report to fix failures, up to four attempts per task.
+
+| Model | Reference material | First attempt | With RTL feedback |
+|---|---|---|---|
+| Claude Sonnet 5.5 | BaoPilot guide + `bio.h` | 6/6 | 6/6 |
+| Claude Sonnet 5.5 | `bio.h` only | 5/6 | 6/6 |
+| Claude Haiku 5.5 | BaoPilot guide + `bio.h` | 4/6 | 6/6 |
+| Claude Haiku 5.5 | `bio.h` only | 3/6 | 6/6 |
+| **Total** | | **18/24** | **24/24** |
+
+What went wrong in the six failures, all of which compiled:
+
+- **Pulses too short** (3): work between the timer tick and the pin write ate into the pulse. Sonnet's
+  DShot1200 sent 265 ns where the limit is 285 ns.
+- **Perfect timing, wrong data** (2): Haiku polled the wrong FIFO event, so it only ever sent throttle 0.
+- **Missed attack** (1): Haiku's tamper loop caught a cut and a short but not a reroute. That took all four attempts.
+
+Read this as a demonstration, not a benchmark. There is one run per row, the agents fixed code against the
+same tests that scored them, and the `bio.h`-only rows were added after the first Sonnet run scored 6/6.
+While Haiku's first attempts were being scored, a git operation of ours interrupted the harness; its three
+remaining first-attempt files, unchanged, were scored right after. Every program and report is in
+[`evals/results`](evals/results), and [`evals/attempt.py`](evals/attempt.py) reruns the eval with any agent.
 
 ## Limits
 

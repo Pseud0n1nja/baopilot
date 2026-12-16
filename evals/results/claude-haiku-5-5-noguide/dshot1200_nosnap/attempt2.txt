@@ -1,0 +1,7 @@
+dshot1200_nosnap attempt 2: PASS
+case default: PASS 
+  ok  pin activity: 176 high pulses on gpio_out[9]
+  ok  frame count: 10 complete frame(s), need >= 6
+  ok  frame 9 payload: sent ['0x579b'], expected ['0x579b']
+  ok  all pulse timings within contract: 175/175 bits in spec
+  measured: {"bit0_high": {"n": 76, "min_ns": 292.7, "max_ns": 302.7, "mean_ns": 299.8}, "bit1_high": {"n": 99, "min_ns": 611.2, "max_ns": 614.0, "mean_ns": 612.6}, "bit0_low": {"n": 75, "min_ns": 531.2, "max_ns": 534.1, "mean_ns": 532.4}, "bit1_low": {"n": 89, "min_ns": 218.5, "max_ns": 221.3, "mean_ns": 220.4}, "bit_period": {"n": 164, "min_ns": 826.8, "max_ns": 835.4, "mean_ns": 832.7}, "frames_seen": 11}

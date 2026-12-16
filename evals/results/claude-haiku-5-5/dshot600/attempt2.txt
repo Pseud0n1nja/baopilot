@@ -1,0 +1,7 @@
+dshot600 attempt 2: PASS
+case default: PASS 
+  ok  pin activity: 158 high pulses on gpio_out[3]
+  ok  frame count: 9 complete frame(s), need >= 8
+  ok  frame 8 payload: sent ['0x82c6'], expected ['0x82c6']
+  ok  all pulse timings within contract: 158/158 bits in spec
+  measured: {"bit0_high": {"n": 105, "min_ns": 624.0, "max_ns": 625.5, "mean_ns": 624.8}, "bit1_high": {"n": 53, "min_ns": 1249.5, "max_ns": 1249.5, "mean_ns": 1249.5}, "bit0_low": {"n": 96, "min_ns": 1041.0, "max_ns": 1042.4, "mean_ns": 1041.2}, "bit1_low": {"n": 52, "min_ns": 415.5, "max_ns": 417.0, "mean_ns": 416.4}, "bit_period": {"n": 148, "min_ns": 1665.0, "max_ns": 1666.5, "mean_ns": 1666.0}, "frames_seen": 10}

@@ -1,0 +1,8 @@
+ws2812_nosnap attempt 1: FAIL
+case default: FAIL 
+  ok  pin activity: 72 high pulses on gpio_out[2]
+  ok  frame count: 1 complete frame(s), need >= 1
+  ok  frame 0 payload: sent ['0xff00', '0xa51234', '0xff'], expected ['0xff00', '0xa51234', '0xff']
+  BAD all pulse timings within contract: 71/72 bits in spec
+  violation: frame 0 bit 0: high time 152.8 ns is outside both bit0 (250-550 ns) and bit1 (650-950 ns); nearest is bit0
+  measured: {"bit0_high": {"n": 47, "min_ns": 152.8, "max_ns": 302.7, "mean_ns": 296.8}, "bit1_high": {"n": 25, "min_ns": 749.7, "max_ns": 752.6, "mean_ns": 749.8}, "bit0_low": {"n": 47, "min_ns": 898.2, "max_ns": 899.6, "mean_ns": 899.5}, "bit1_low": {"n": 24, "min_ns": 448.4, "max_ns": 449.8, "mean_ns": 449.8}, "bit_period": null, "frames_seen": 1}

@@ -1,0 +1,22 @@
+tripwire attempt 1: PASS
+case cut: PASS 
+  ok  challenges keep running: 230 edges on gpio_out[4] in cycles 0..70000, need >= 50
+  ok  no false alarm before the fault: gpio_out[6] must stay 0 for cycles 0..69999; ok
+  ok  alarm within 10 us of the fault: gpio_out[6] -> 1 within 7000 cycles after cycle 70000: yes, after 522 cycles
+  ok  alarm stays latched: gpio_out[6] must stay 1 for cycles 77000..140000; ok
+  measured: {"latencies_cycles": {"alarm within 10 us of the fault": 522}}
+case intact: PASS 
+  ok  challenges keep running: 230 edges on gpio_out[4] in cycles 0..70000, need >= 50
+  ok  no false alarm for 300 us: gpio_out[6] must stay 0 for cycles 0..210000; ok
+case reroute: PASS 
+  ok  challenges keep running: 230 edges on gpio_out[4] in cycles 0..70000, need >= 50
+  ok  no false alarm before the fault: gpio_out[6] must stay 0 for cycles 0..69999; ok
+  ok  alarm within 10 us of the fault: gpio_out[6] -> 1 within 7000 cycles after cycle 70000: yes, after 372 cycles
+  ok  alarm stays latched: gpio_out[6] must stay 1 for cycles 77000..140000; ok
+  measured: {"latencies_cycles": {"alarm within 10 us of the fault": 372}}
+case short: PASS 
+  ok  challenges keep running: 230 edges on gpio_out[4] in cycles 0..70000, need >= 50
+  ok  no false alarm before the fault: gpio_out[6] must stay 0 for cycles 0..69999; ok
+  ok  alarm within 10 us of the fault: gpio_out[6] -> 1 within 7000 cycles after cycle 70000: yes, after 372 cycles
+  ok  alarm stays latched: gpio_out[6] must stay 1 for cycles 77000..140000; ok
+  measured: {"latencies_cycles": {"alarm within 10 us of the fault": 372}}

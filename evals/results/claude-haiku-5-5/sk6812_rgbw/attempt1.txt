@@ -1,0 +1,7 @@
+sk6812_rgbw attempt 1: PASS
+case default: PASS 
+  ok  pin activity: 96 high pulses on gpio_out[7]
+  ok  frame count: 1 complete frame(s), need >= 1
+  ok  frame 0 payload: sent ['0x12345678', '0xff00a5c3', '0x80000001'], expected ['0x12345678', '0xff00a5c3', '0x80000001']
+  ok  all pulse timings within contract: 96/96 bits in spec
+  measured: {"bit0_high": {"n": 65, "min_ns": 299.9, "max_ns": 299.9, "mean_ns": 299.9}, "bit1_high": {"n": 31, "min_ns": 599.8, "max_ns": 599.8, "mean_ns": 599.8}, "bit0_low": {"n": 65, "min_ns": 899.6, "max_ns": 899.6, "mean_ns": 899.6}, "bit1_low": {"n": 30, "min_ns": 599.8, "max_ns": 599.8, "mean_ns": 599.8}, "bit_period": null, "frames_seen": 1}
