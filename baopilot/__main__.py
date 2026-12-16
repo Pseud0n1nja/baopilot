@@ -20,7 +20,13 @@ def _print_verdict(r: dict) -> None:
     mark = "PASS" if r["verdict"] == "PASS" else "FAIL"
     print(f"[{mark}] {r['driver']}  ({r.get('seconds')} s)  "
           f"stage_failed={r.get('stage_failed', '-')}")
-    for ch in c.get("checks", []):
+    for case in r.get("cases", []):
+        print(f"  [{case['verdict']}] case {case['case']}")
+        for ch in (case.get("contract") or {}).get("checks", []):
+            print(f"      {'ok ' if ch['pass'] else 'BAD'} {ch['check']}: {ch['detail']}")
+    if r.get("error"):
+        print(f"    error: {r['error']}")
+    for ch in [] if r.get("cases") else c.get("checks", []):
         print(f"    {'ok ' if ch['pass'] else 'BAD'} {ch['check']}: {ch['detail']}")
     for v in c.get("violations", [])[:8]:
         print(f"    violation: {v['msg']}")
@@ -51,7 +57,7 @@ def main(argv=None) -> int:
     if a.cmd == "verify-all":
         rc = 0
         for d in sorted((paths.REPO_ROOT / "drivers").iterdir()):
-            if (d / "contract.yaml").exists():
+            if any(d.glob("contract*.yaml")):
                 r = verify.verify(d)
                 _print_verdict(r)
                 rc |= r["verdict"] != "PASS"

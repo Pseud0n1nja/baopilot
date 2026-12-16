@@ -28,24 +28,39 @@ def verify(driver_dir: str | Path, write_report: bool = True) -> dict:
         out["stage_failed"] = "build"
         return _finish(d, out, t0, write_report)
 
-    tb = d / "testbench.jsonc"
-    if not tb.exists():
+    # testbench.jsonc/contract.yaml, plus any named cases testbench.<case>.jsonc/contract.<case>.yaml
+    benches = sorted(d.glob("testbench*.jsonc"))
+    if not benches:
         out["stage_failed"] = "testbench"
-        out["error"] = f"{tb} missing"
+        out["error"] = f"no testbench*.jsonc in {d}"
         return _finish(d, out, t0, write_report)
-    s = _sim.run(_sim.load_config(tb), b.bin_path, d.name)
-    out["sim"] = s.summary(max_events=12)
-    if not s.ok:
-        out["stage_failed"] = "simulation"
-        return _finish(d, out, t0, write_report)
+    cases = []
+    for tb in benches:
+        case = tb.name[len("testbench"):-len(".jsonc")].lstrip(".")
+        r: dict = {"case": case or "default", "verdict": "FAIL"}
+        cases.append(r)
+        cpath = d / (f"contract.{case}.yaml" if case else "contract.yaml")
+        try:
+            contract, config = _contract.load(cpath), _sim.load_config(tb)
+            s = _sim.run(config, b.bin_path, d.name + (f"_{case}" if case else ""))
+        except (OSError, ValueError, KeyError) as e:
+            r.update(stage_failed="testbench", error=f"{type(e).__name__}: {e}")
+            continue
+        r["sim"] = s.summary(max_events=12)
+        if not s.ok:
+            r["stage_failed"] = "simulation"
+            continue
+        rep = _contract.check(contract, s.events)
+        r["contract"] = rep.to_dict()
+        r["verdict"] = "PASS" if rep.passed else "FAIL"
+        if not rep.passed:
+            r["stage_failed"] = "contract"
 
-    cpath = d / "contract.yaml"
-    c = _contract.load(cpath)
-    rep = _contract.check(c, s.events)
-    out["contract"] = rep.to_dict()
-    out["verdict"] = "PASS" if rep.passed else "FAIL"
-    if not rep.passed:
-        out["stage_failed"] = "contract"
+    # Surface the first failing case (or the first case) at the top level.
+    lead = next((r for r in cases if r["verdict"] != "PASS"), cases[0])
+    out.update({k: v for k, v in lead.items() if k != "case"})
+    if len(cases) > 1:
+        out["cases"] = cases
     return _finish(d, out, t0, write_report)
 
 
@@ -72,6 +87,12 @@ def render_markdown(r: dict) -> str:
                   json.dumps(r.get("build" if r["stage_failed"] == "build" else "sim", {}).get("errors")
                              or r.get("error"), indent=1),
                   "```"]
+        return "\n".join(lines) + "\n"
+    if r.get("cases"):
+        for case in r["cases"]:
+            lines += ["", f"## Case `{case['case']}`: {case['verdict']}", "", "| check | result | detail |", "|---|---|---|"]
+            lines += [f"| {ch['check']} | {'PASS' if ch['pass'] else 'FAIL'} | {ch['detail']} |"
+                      for ch in (case.get("contract") or {}).get("checks", [])]
         return "\n".join(lines) + "\n"
     s = r.get("sim", {})
     lines += [f"- Simulation: {s.get('event_count')} pin events; waveform `{s.get('waveform')}`", ""]

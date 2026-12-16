@@ -1,0 +1,6 @@
+protocol: tripwire-cut
+assertions:
+  - {"name": "challenges keep running", "kind": "activity", "pin": 4, "min_edges": 50, "from_cycle": 0, "to_cycle": 70000}
+  - {"name": "no false alarm before the fault", "kind": "level_during", "pin": 6, "value": 0, "from_cycle": 0, "to_cycle": 69999}
+  - {"name": "alarm within 10 us of the fault", "kind": "edge_within", "pin": 6, "to": 1, "after_cycle": 70000, "within_cycles": 7000}
+  - {"name": "alarm stays latched", "kind": "level_during", "pin": 6, "value": 1, "from_cycle": 77000, "to_cycle": 140000}
