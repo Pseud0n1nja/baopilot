@@ -1,0 +1,18 @@
+protocol: dshot600
+description: DShot600 ESC frames; 16 bits = 11-bit throttle, telemetry bit, 4-bit CRC.
+reference: "DShot spec (betaflight/blheli): 600 kbit/s, T1H 1.25 us, T0H 0.625 us, bit 1.667 us"
+signal: gpio_out
+pin: 3
+encoding:
+  kind: pulse_width
+  bit0_high_ns: [580, 670]      # 0.625 us +/- ~7%
+  bit1_high_ns: [1180, 1320]    # 1.25 us +/- ~5%
+  bit_period_ns: [1620, 1710]   # 1.667 us +/- ~2.5%
+  low_severity: error
+  frame_gap_ns: 2000
+frames:
+  bits_per_word: 16
+  expect_words: ["0x82C6"]
+  match: last
+  min_frames: 8                 # continuous stream (~9 frames fit in 285 us)
+  validator: dshot

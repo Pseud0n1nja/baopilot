@@ -1,0 +1,13 @@
+{
+  "fclk_mhz": 700,
+  "commands": [
+    { "cmd": "poke", "name": "sfr_config", "value": "0x000" },
+    { "cmd": "clock", "core": 0, "style": "frac", "freq_hz": 6666667 },
+    { "cmd": "fifo_event", "fifo": 1, "slot": 0, "level": 1,
+      "less_than": false, "greater_than": true, "equal_to": true },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 7 },
+    { "cmd": "start", "cores": [0] },
+    { "cmd": "fifo_write", "bank": 1, "data": [7, "0x12345678", "0xFF00A5C3", "0x80000001"] },
+    { "cmd": "run", "cycles": 120000, "stop_on_trap": false }
+  ]
+}

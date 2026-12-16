@@ -1,0 +1,5 @@
+protocol: sk6812_rgbw
+signal: gpio_out
+pin: 7
+encoding: {kind: pulse_width, bit0_high_ns: [150, 450], bit1_high_ns: [450, 750], bit0_low_ns: [750, 1050], bit1_low_ns: [450, 750], low_severity: error, frame_gap_ns: 5000}
+frames: {bits_per_word: 32, expect_words: ['0x12345678', '0xFF00A5C3', '0x80000001'], match: last, min_frames: 1}

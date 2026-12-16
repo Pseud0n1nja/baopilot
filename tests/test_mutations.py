@@ -28,6 +28,14 @@ MUTATIONS = [
     ("dshot_blocking_fifo", "dshot600", "main.c",
      "while (event_status() & have_data) {\n            frame = dshot_frame(pop_fifo1());\n        }",
      "frame = dshot_frame(pop_fifo1());", "frame count"),
+    ("tripwire_never_trips", "tripwire", "main.c",
+     "#define TRIP_COUNT 2", "#define TRIP_COUNT 17", "alarm within 10 us"),
+    ("tripwire_not_latched", "tripwire", "main.c",
+     "push_fifo2(history);          // tell the host CPU what was seen\n            while (1) wait_quantum();",
+     "wait_quantum(); clear_gpio_pins_n(~alarm); history = 0;", "alarm stays latched"),
+    ("tripwire_late_sample", "tripwire", "main.c",
+     "wait_quantum(); // the echo must be back by the next quantum",
+     "wait_quantum(); wait_quantum(); wait_quantum(); wait_quantum();", "alarm within 10 us"),
 ]
 
 
@@ -39,7 +47,7 @@ def _fail_text(r: dict) -> str:
 
 
 def test_known_good():
-    for d in ("ws2812_ref", "dshot600"):
+    for d in ("ws2812_ref", "dshot600", "tripwire"):
         r = verify.verify(ROOT / "drivers" / d, write_report=False)
         assert r["verdict"] == "PASS", (d, _fail_text(r))
 
@@ -70,6 +78,9 @@ def test_mutations_caught():
 if __name__ == "__main__":
     test_known_good()
     print("known-good drivers: PASS")
+    missed = 0
     for m in MUTATIONS:
         caught, why = run_mutation(*m)
+        missed += not caught
         print(f"{'CAUGHT' if caught else 'MISSED'}  {m[0]:22s} {why}")
+    sys.exit(1 if missed else 0)

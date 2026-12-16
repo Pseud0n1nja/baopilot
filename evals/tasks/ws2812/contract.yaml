@@ -1,0 +1,5 @@
+protocol: ws2812
+signal: gpio_out
+pin: 2
+encoding: {kind: pulse_width, bit0_high_ns: [250, 550], bit1_high_ns: [650, 950], bit0_low_ns: [700, 1000], bit1_low_ns: [300, 600], low_severity: error, frame_gap_ns: 5000}
+frames: {bits_per_word: 24, expect_words: ['0x00FF00', '0xA51234', '0x0000FF'], match: last, min_frames: 1}

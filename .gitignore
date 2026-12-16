@@ -1,5 +1,6 @@
+.venv
+third_party
 build/
 __pycache__/
 *.pyc
-.venv/
-third_party/
+drivers/_mut_*

@@ -65,6 +65,10 @@ Workflow with this server:
 
 Testbench = bio-sim JSONC config (commands: poke, clock, fifo_write, monitor,
 io_config, inject, start, run ...). Monitor every output pin the contract checks.
+BaoPilot adds a top-level "wire" key: {from, to, delay_cycles, cycles, fault?} loops an
+output pin back to an input through a wire that can be cut, shorted or rerouted. For
+several scenarios use testbench.<case>.jsonc + contract.<case>.yaml (write_case;
+see read_driver("tripwire")).
 Contract = YAML; see read_driver("ws2812_ref") and contract_schema.
 """
 
@@ -135,7 +139,7 @@ def rtl_search(pattern: str, max_hits: int = 40) -> str:
     """Grep the unmodified BIO RTL (SystemVerilog) to settle questions the docs don't answer.
     `pattern` is an extended regex, e.g. 'snap' or 'quantum'."""
     rtl = paths.biosim_dir() / "rtl"
-    p = subprocess.run(["grep", "-rnE", "--include=*.sv", "--include=*.v", pattern, str(rtl)],
+    p = subprocess.run(["grep", "-rnE", "--include=*.sv", "--include=*.v", "-e", pattern, str(rtl)],
                        capture_output=True, text=True)
     lines = [ln.replace(str(rtl) + "/", "rtl/") for ln in p.stdout.splitlines()]
     out = lines[:max_hits]
@@ -158,10 +162,11 @@ def list_drivers() -> list[dict]:
 
 @mcp.tool()
 def read_driver(name: str) -> dict:
-    """Read a driver's main.c, testbench.jsonc, contract.yaml and SPEC.md."""
+    """Read a driver's SPEC.md, main.c, testbenches and contracts."""
     d = _driver_dir(name)
-    return {f: (d / f).read_text() for f in ("SPEC.md", "main.c", "testbench.jsonc", "contract.yaml")
-            if (d / f).exists()}
+    if not d.is_dir():
+        return {"error": f"no driver {name!r}; see list_drivers"}
+    return {f.name: f.read_text() for f in sorted(d.iterdir()) if f.suffix in (".md", ".c", ".jsonc", ".yaml")}
 
 
 @mcp.tool()
@@ -185,19 +190,33 @@ def write_driver(name: str, main_c: str = "", testbench_jsonc: str = "", contrac
 
 
 @mcp.tool()
+def write_case(name: str, case: str, testbench_jsonc: str, contract_yaml: str) -> str:
+    """Add a named scenario (testbench.<case>.jsonc + contract.<case>.yaml) to a driver."""
+    if not NAME_RE.match(case):
+        raise ValueError("case name must be lowercase letters, digits, underscores")
+    d = _driver_dir(name)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"testbench.{case}.jsonc").write_text(testbench_jsonc)
+    (d / f"contract.{case}.yaml").write_text(contract_yaml)
+    return f"wrote case {case!r} in drivers/{name}"
+
+
+@mcp.tool()
 def build_driver(name: str) -> dict:
     """Compile drivers/<name>/main.c for a BIO core: .bin, Xous Rust macro, errata check, size."""
     return _build.build(_driver_dir(name)).summary()
 
 
 @mcp.tool()
-def simulate_driver(name: str, max_events: int = 60) -> dict:
+def simulate_driver(name: str, case: str = "", max_events: int = 60) -> dict:
     """Build and run the driver's testbench on the BIO RTL; return raw pin events (no contract check)."""
     d = _driver_dir(name)
+    if case and not NAME_RE.match(case):
+        raise ValueError("bad case name")
     b = _build.build(d)
     if not b.ok:
         return {"stage_failed": "build", "build": b.summary()}
-    s = _sim.run(_sim.load_config(d / "testbench.jsonc"), b.bin_path, name)
+    s = _sim.run(_sim.load_config(d / (f"testbench.{case}.jsonc" if case else "testbench.jsonc")), b.bin_path, name)
     return s.summary(max_events=max_events)
 
 

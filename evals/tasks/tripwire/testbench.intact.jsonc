@@ -1,0 +1,13 @@
+{
+  // Wire model (BaoPilot extension): GPIO4 -> wire -> GPIO5, never disturbed
+  "wire": {"from": 4, "to": 5, "delay_cycles": 10, "cycles": 210000},
+  "fclk_mhz": 700,
+  "commands": [
+    { "cmd": "poke", "name": "sfr_config", "value": "0x000" },
+    { "cmd": "clock", "core": 0, "style": "int", "freq_hz": 14000000 },  // 50 cycles = 71 ns echo window
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 4 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 6 },
+    { "cmd": "start", "cores": [0] },
+    { "cmd": "fifo_write", "bank": 1, "data": [4, 5, 6, "0xACE1BA0D"] }   // drive, sense, alarm, seed
+  ]
+}

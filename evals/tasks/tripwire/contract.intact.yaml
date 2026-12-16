@@ -1,0 +1,4 @@
+protocol: tripwire-intact
+assertions:
+  - {"name": "challenges keep running", "kind": "activity", "pin": 4, "min_edges": 50, "from_cycle": 0, "to_cycle": 70000}
+  - {"name": "no false alarm for 300 us", "kind": "level_during", "pin": 6, "value": 0, "from_cycle": 0, "to_cycle": 210000}
