@@ -174,12 +174,16 @@ def _run_with_wire(cfg: dict, cfg_path: str, wire: dict, timeout_s: int) -> tupl
                     else:
                         raise ValueError(f"unknown fault kind {fault['kind']!r}")
                 connected = not faulted or fault["kind"] == "reroute"
-                sock.sendall(("\n".join(out + [f"run {step}", "get gpio_out"]) + "\n").encode())
+                # One request, one reply: bio-sim does not set TCP_NODELAY, so two replies in a
+                # row would hit Nagle + delayed ACK (about 40 ms per step on Linux).
+                sock.sendall(("\n".join(out + [f"run {step}"]) + "\n").encode())
                 out = []
                 now += step
                 for line in rx:
                     f = line.split()
-                    if f[:2] == ["val", "gpio_out"]:
+                    if f[:1] == ["ran"]:
+                        sock.sendall(b"get gpio_out\n")
+                    elif f[:2] == ["val", "gpio_out"]:
                         new = (int(f[2], 0) >> src) & 1
                         if new != level and connected:
                             out.append(f"inject {delay - step} {dst} {new}")
